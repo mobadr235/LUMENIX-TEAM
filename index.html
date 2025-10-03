@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMINEX - NASA Space Apps</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: black;
+      color: white;
+      line-height: 1.6;
+    }
+
+    /* ====== NAVBAR ====== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: #111;
+      border-bottom: 1px solid #333;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: gold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ccc;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: gold;
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: gold;
+      margin-bottom: 20px;
+    }
+
+    .hero button {
+      padding: 12px 25px;
+      background: transparent;
+      border: 2px solid gold;
+      color: gold;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero button:hover {
+      background: gold;
+      color: black;
+    }
+
+    /* ====== SECTIONS ====== */
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      color: gold;
+      text-align: center;
+    }
+
+    /* ABOUT */
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 250px;
+      color: #ccc;
+    }
+    
+    .about-image {
+        flex: 1;
+        min-width: 250px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .about-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+    }
+
+
+    /* METHOD */
+    #method .content-wrapper {
+      display: flex;
+      flex-wrap: wrap; 
+      gap: 30px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    
+    .steps {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      min-width: 300px;
+      max-width: 700px;
+    }
+
+    .step {
+      border: 1px solid gold;
+      background: rgba(255, 215, 0, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      width: 100%;
+      text-align: left;
+      transition: 0.3s;
+      color: #ccc;
+    }
+
+    .step:hover {
+      background: rgba(255, 215, 0, 0.2);
+    }
+
+    .method-image {
+      flex: 1; 
+      min-width: 250px;
+      max-width: 350px;
+      text-align: center;
+    }
+    
+    .method-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    /* RESULTS */
+    .results {
+      display: flex;
+      justify-content: center;
+    }
+
+    .results-content {
+      width:100%; 
+      max-width:800px; 
+      padding:20px; 
+      background:rgba(255,215,0,0.05); 
+      border:1px solid gold; 
+      border-radius:12px; 
+      color:#ccc; 
+      text-align:left; 
+      line-height:1.6;
+    }
+
+    .results-content h3 {
+      color: gold; 
+      margin-bottom: 10px;
+    }
+
+    .results-content ul {
+      margin-left: 20px;
+    }
+
+    /* TEAM */
+    .team {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .member {
+      text-align: center;
+      width: 150px;
+    }
+
+    .member img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid gold;
+      margin: auto;
+      margin-bottom: 10px;
+      object-fit: cover;
+    }
+
+    .member p {
+      color: #ccc;
+      font-size: 0.9rem;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+      color: #aaa;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      border-top: 1px solid #333;
+      margin-top: 40px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">HUNTING FOR EXOPLANETS</div>
+    <ul>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#method">METHOD</a></li>
+      <li><a href="#results">RESULTS</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>EXPLORING BEYOND OUR SOLAR SYSTEM</h1>
+    <button>EXPLORE PROJECT</button>
+  </section>
+
+  <section id="about">
+    <h2>ABOUT THE PROJECT</h2>
+    <div class="about">
+      <div class="about-text">
+        <p>
+          The search for exoplanets is crucial for understanding planetary systems beyond our own. However, the data collected by missions like *TESS* is noisy and contains many false positives, making accurate classification a challenge.
+        </p>
+        <p>
+          <strong>The problem is:</strong> How can we use AI to effectively separate true exoplanet signals 
+          from astrophysical or instrumental false positives?
+        </p>
+        <p>
+          This is significant because misclassification can waste observational resources and delay scientific discovery. 
+          A robust AI solution will streamline candidate validation, enabling scientists to focus on the most promising signals.
+        </p>
+      </div>
+      <div class="about-image">
+        <img src="1000160438.jpg" alt="Eyes on Exoplanets project image">
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>METHOD</h2>
+    <div class="content-wrapper">
+      <div class="steps">
+        <div class="step">
+          <strong>1. Data Preparation:</strong><br>
+          • Data Import: The dataset was loaded using pandas. Data preprocessing included handling
+          categorical values and scaling numerical features.<br>
+          • Filtering & Balancing: Only two classes were kept: PC (Planet Candidate) and FP (False
+          Positive). The smaller class was downsampled to balance the dataset.<br>
+          • Feature Engineering: Metadata, identifiers, and coordinates (such as toi, rowid, rastr, decstr)
+          were dropped. Features were scaled using StandardScaler and labels were encoded with
+          LabelEncoder.
+        </div>
+        <div class="step">
+          <strong>2. Classical Machine Learning Models Tested:</strong><br>
+          • Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, Support Vector Classifier
+          (SVC), K-Nearest Neighbors, XGBoost.<br>
+          • Cross-validation and hyperparameter tuning were applied using GridSearchCV with StratifiedKFold.
+        </div>
+        <div class="step">
+          <strong>3. Deep Learning Approach (MLP):</strong><br>
+          • A Neural Network classifier was implemented using TensorFlow/Keras.<br>
+          • Cross-validation tuning with different architectures was performed.
+        </div>
+        <div class="step">
+          <strong>4. Model Evaluation & Selection:</strong><br>
+          • Metrics: Accuracy, Precision, Recall, F1-Score, ROC-AUC.<br>
+          • Models were compared visually using bar charts and performance plots.<br>
+          • The best-performing model was identified and saved using joblib for later reuse.
+        </div>
+        <div class="step">
+          <strong>5. Comparison & Integration:</strong><br>
+          • Performance was compared against classical ML models.<br>
+          • Plots of learning curves and metrics were generated.
+        </div>
+      </div>
+      <div class="method-image">
+        <img src="1000160442.jpg" alt="Project Workflow Steps Infographic">
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>RESULTS</h2>
+    <div class="results">
+      <div class="results-content">
+        <h3>🔹 Comparison</h3>
+        <p>
+          Gradient Boosting slightly outperformed the MLP in terms of overall <strong>ROC-AUC</strong> and <strong>F1</strong>.
+        </p>
+        <p>
+          MLP had the highest *recall ($\approx 96\%$*), making it very strong for scientific discovery, since missing true planets is worse than having some false alarms.
+        </p>
+        <p>
+          Both approaches significantly outperform baseline models.
+        </p>
+        <br>
+        <h3>🔹 Key Takeaways</h3>
+        <ul>
+          <li>Tree ensembles (Gradient Boosting, Random Forest) are very strong baselines for tabular astrophysical data.</li>
+          <li>Deep learning (MLP) can match their performance, with a particular strength in recall and average precision.</li>
+          <li>Depending on the scientific goal:</li>
+          <ul>
+              <li><strong>If the priority is finding as many real planets as possible</strong>, the MLP is preferable.</li>
+              <li><strong>If the priority is overall balance and ranking quality</strong>, Gradient Boosting is slightly better.</li>
+          </ul>
+        </ul>
+        <br>
+        <p style="color:#9f9;">✨ Overall, both approaches demonstrate that machine learning can effectively distinguish between planet candidates and false positives in the *TESS dataset*, with <strong>$>90\%$ F1 score achieved</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>THE TEAM</h2>
+    <div class="team">
+      <div class="member">
+        <img src="tasneem.jpg" alt="Tasneem Abdallah"> 
+        <strong>Tasneem Abdallah</strong>
+        <p>Team Leader</p>
+      </div>
+      <div class="member">
+        <img src="mariam.jpg" alt="Mariam Tawfik">
+        <strong>Mariam Tawfik</strong>
+        <p>Member</p>
+      </div>
+      <div class="member">
+        <img src="menna.jpg" alt="Menna Emam">
+        <strong>Menna Emam</strong>
+        <p>Member</p>
+      </div>
+      <div class="member">
+        <img src="mostafa.jpg" alt="Mostafa Sameh">
+        <strong>Mostafa Sameh</strong>
+        <p>Member</p>
+      </div>
+      <div class="member">
+        <img src="mohamed.jpg" alt="Mohamed Yasser">
+        <strong>Mohamed Yasser</strong>
+        <p>Member</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2>CONTACT</h2>
+    <p>Email: <a href="mailto:tasneemabdallah888@gmail.com">tasneemabdallah888@gmail.com</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 LUMINEX Team - NASA Space Apps</p>
+  </footer>
+</body>
+</html>
